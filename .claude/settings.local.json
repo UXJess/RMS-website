@@ -5,5 +5,10 @@
       "Bash(brew --version)",
       "Bash(gh auth:*)"
     ]
-  }
+  },
+  "attribution": {
+    "commit": "",
+    "pr": ""
+  },
+  "includeCoAuthoredBy": false
 }
