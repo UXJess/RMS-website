@@ -870,6 +870,144 @@
 
 
   <!-- ═══════════════════════════════════════
+       RECENT WORK
+  ═══════════════════════════════════════ -->
+  <style>
+    .rc-bar { display:flex; align-items:center; justify-content:space-between; gap:1.5rem; margin-bottom:1.25rem; }
+    .rc-count { font-family:'Roboto Mono','Courier New',monospace; font-size:11px; font-weight:700; letter-spacing:0.14em; color:#1A1C1E; }
+    .rc-count span { color:#9A9C9E; }
+    .rc-btns { display:flex; gap:0.6rem; }
+    .rc-btn { width:46px; height:46px; border-radius:50%; border:1.5px solid rgba(26,28,30,0.2); background:#fff; color:#1A1C1E; display:flex; align-items:center; justify-content:center; cursor:pointer; transition:background-color 0.2s, border-color 0.2s, color 0.2s, transform 0.2s; }
+    .rc-btn:hover:not(:disabled) { background:#E86C2D; border-color:#E86C2D; color:#fff; }
+    .rc-btn:active:not(:disabled) { transform:scale(0.94); }
+    .rc-btn:focus-visible { outline:2px solid #E86C2D; outline-offset:3px; }
+    .rc-btn:disabled { opacity:0.35; cursor:default; }
+    .rc-track { display:flex; gap:1.25rem; overflow-x:auto; scroll-snap-type:x mandatory; scrollbar-width:none; -webkit-overflow-scrolling:touch; outline:none; }
+    .rc-track::-webkit-scrollbar { display:none; }
+    @media (prefers-reduced-motion:no-preference) { .rc-track { scroll-behavior:smooth; } }
+    .rc-slide { position:relative; margin:0; flex:0 0 calc((100% - 2.5rem) / 3); scroll-snap-align:start; border-radius:3px; overflow:hidden; background:#1A1C1E; }
+    .rc-slide img { display:block; width:100%; aspect-ratio:3/4; object-fit:cover; user-select:none; }
+    .rc-slide::after { content:''; position:absolute; inset:auto 0 0 0; height:42%; background:linear-gradient(to top, rgba(26,28,30,0.78), rgba(26,28,30,0)); pointer-events:none; }
+    .rc-tag { position:absolute; top:0.9rem; left:0.9rem; z-index:1; color:#FCF8F8; font-family:'Roboto Mono','Courier New',monospace; font-size:9px; font-weight:700; letter-spacing:0.14em; text-transform:uppercase; padding:0.4rem 0.65rem; border-radius:2px; }
+    .rc-slide figcaption { position:absolute; left:1.1rem; right:1.1rem; bottom:1rem; z-index:1; display:flex; justify-content:space-between; align-items:baseline; color:#FCF8F8; font-family:'Roboto Mono','Courier New',monospace; font-size:11px; font-weight:700; letter-spacing:0.12em; text-transform:uppercase; }
+    .rc-num { color:rgba(252,248,248,0.6); }
+    .rc-progress { margin-top:1.5rem; height:2px; background:rgba(26,28,30,0.12); border-radius:2px; overflow:hidden; }
+    .rc-progress-thumb { height:100%; width:30%; background:#E86C2D; transform-origin:left; transition:transform 0.15s linear; }
+    @media (max-width:1024px) { .rc-slide { flex-basis:calc((100% - 1.25rem) / 2); } }
+    @media (max-width:560px) { .rc-slide { flex-basis:82%; } .rc-track { gap:0.9rem; } .rc-btn { width:42px; height:42px; } }
+  </style>
+  <section id="recent-work" style="background:#FCF8F8;padding:7rem 0;border-top:1px solid rgba(26,28,30,0.07);">
+    <div class="wrap">
+      <div style="display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:3rem;flex-wrap:wrap;gap:1.5rem;">
+        <div>
+          <div class="eyebrow" style="color:#E86C2D;margin-bottom:0.75rem;">Recent Work</div>
+          <h2 class="h2" style="color:#1A1C1E;max-width:560px;">
+            Bathroom Renovation.<br /><span style="color:#E86C2D;">Start to Finish.</span>
+          </h2>
+          <p style="margin-top:1.25rem;font-size:0.975rem;line-height:1.75;color:#595B5D;max-width:540px;">
+            New flooring, vanity, lighting and mirror &mdash; from demolition and subfloor prep through to the finished room.
+          </p>
+        </div>
+        <a href="#contact" class="btn btn-copper btn-lg">Start Your Project</a>
+      </div>
+
+      <div class="rc" data-carousel>
+        <div class="rc-bar">
+          <div class="rc-count" aria-live="polite"><b data-rc-current>01</b> <span>/ 08</span></div>
+          <div class="rc-btns">
+            <button class="rc-btn" type="button" data-rc-prev aria-label="Previous photo">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M15 6l-6 6 6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <button class="rc-btn" type="button" data-rc-next aria-label="Next photo">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+          </div>
+        </div>
+        <div class="rc-track" tabindex="0" role="group" aria-roledescription="carousel" aria-label="Bathroom renovation photos" data-rc-track>
+          <figure class="rc-slide" aria-roledescription="slide" aria-label="1 of 8">
+            <img src="assets/projects/bathroom-01-demolition.jpg" alt="Bathroom demolition with old flooring and backsplash removed" loading="lazy" draggable="false" />
+            <span class="rc-tag" style="background:rgba(26,28,30,0.82);">Before</span>
+            <figcaption><span>Demolition</span><span class="rc-num">01</span></figcaption>
+          </figure>
+          <figure class="rc-slide" aria-roledescription="slide" aria-label="2 of 8">
+            <img src="assets/projects/bathroom-02-subfloor-prep.jpg" alt="Subfloor prepped with new marble-look flooring partly installed" loading="lazy" draggable="false" />
+            <span class="rc-tag" style="background:rgba(26,28,30,0.82);">In Progress</span>
+            <figcaption><span>Prep &amp; Flooring</span><span class="rc-num">02</span></figcaption>
+          </figure>
+          <figure class="rc-slide" aria-roledescription="slide" aria-label="3 of 8">
+            <img src="assets/projects/bathroom-03-flooring-start.jpg" alt="Marble-look flooring being installed over prepared subfloor" loading="lazy" draggable="false" />
+            <span class="rc-tag" style="background:rgba(26,28,30,0.82);">In Progress</span>
+            <figcaption><span>New Flooring</span><span class="rc-num">03</span></figcaption>
+          </figure>
+          <figure class="rc-slide" aria-roledescription="slide" aria-label="4 of 8">
+            <img src="assets/projects/bathroom-04-flooring-complete.jpg" alt="New flooring installed before vanity and fixtures" loading="lazy" draggable="false" />
+            <span class="rc-tag" style="background:rgba(26,28,30,0.82);">In Progress</span>
+            <figcaption><span>Flooring Complete</span><span class="rc-num">04</span></figcaption>
+          </figure>
+          <figure class="rc-slide" aria-roledescription="slide" aria-label="5 of 8">
+            <img src="assets/projects/bathroom-05-vanity-install.jpg" alt="New white vanity with black hardware installed" loading="lazy" draggable="false" />
+            <span class="rc-tag" style="background:rgba(26,28,30,0.82);">In Progress</span>
+            <figcaption><span>Vanity Install</span><span class="rc-num">05</span></figcaption>
+          </figure>
+          <figure class="rc-slide" aria-roledescription="slide" aria-label="6 of 8">
+            <img src="assets/projects/bathroom-06-finished.jpg" alt="Finished bathroom with new vanity, lighting, round mirror and flooring" loading="lazy" draggable="false" />
+            <span class="rc-tag" style="background:#E86C2D;">After</span>
+            <figcaption><span>Finished</span><span class="rc-num">06</span></figcaption>
+          </figure>
+          <figure class="rc-slide" aria-roledescription="slide" aria-label="7 of 8">
+            <img src="assets/projects/bathroom-07-finished.jpg" alt="Finished bathroom view toward the vanity and toilet" loading="lazy" draggable="false" />
+            <span class="rc-tag" style="background:#E86C2D;">After</span>
+            <figcaption><span>Finished</span><span class="rc-num">07</span></figcaption>
+          </figure>
+          <figure class="rc-slide" aria-roledescription="slide" aria-label="8 of 8">
+            <img src="assets/projects/bathroom-08-finished.jpg" alt="Finished bathroom with new vanity and marble-look floor" loading="lazy" draggable="false" />
+            <span class="rc-tag" style="background:#E86C2D;">After</span>
+            <figcaption><span>Finished</span><span class="rc-num">08</span></figcaption>
+          </figure>
+        </div>
+        <div class="rc-progress" aria-hidden="true"><div class="rc-progress-thumb" data-rc-thumb></div></div>
+      </div>
+    </div>
+  </section>
+  <script>
+    document.querySelectorAll('[data-carousel]').forEach(function (root) {
+      var track = root.querySelector('[data-rc-track]');
+      var slides = track.querySelectorAll('.rc-slide');
+      var prev = root.querySelector('[data-rc-prev]');
+      var next = root.querySelector('[data-rc-next]');
+      var cur = root.querySelector('[data-rc-current]');
+      var thumb = root.querySelector('[data-rc-thumb]');
+      function step() { return slides[1] ? slides[1].offsetLeft - slides[0].offsetLeft : track.clientWidth; }
+      function update() {
+        var max = track.scrollWidth - track.clientWidth;
+        var x = track.scrollLeft;
+        prev.disabled = x <= 2;
+        next.disabled = x >= max - 2;
+        var idx = Math.min(slides.length, Math.round(x / step()) + 1);
+        cur.textContent = String(idx).padStart(2, '0');
+        var vis = track.clientWidth / track.scrollWidth;
+        thumb.style.width = (vis * 100) + '%';
+        thumb.style.transform = 'translateX(' + ((max > 0 ? x / max : 0) * (1 / vis - 1) * 100) + '%)';
+      }
+      prev.addEventListener('click', function () { track.scrollBy({ left: -step(), behavior: 'smooth' }); });
+      next.addEventListener('click', function () { track.scrollBy({ left: step(), behavior: 'smooth' }); });
+      track.addEventListener('keydown', function (e) {
+        if (e.key === 'ArrowRight') { e.preventDefault(); next.click(); }
+        if (e.key === 'ArrowLeft') { e.preventDefault(); prev.click(); }
+      });
+      track.addEventListener('scroll', function () { requestAnimationFrame(update); }, { passive: true });
+      window.addEventListener('resize', update);
+      /* mouse drag to scroll */
+      var down = false, sx = 0, sl = 0;
+      track.addEventListener('pointerdown', function (e) { if (e.pointerType !== 'mouse') return; down = true; sx = e.clientX; sl = track.scrollLeft; track.style.scrollSnapType = 'none'; track.style.scrollBehavior = 'auto'; });
+      window.addEventListener('pointermove', function (e) { if (down) track.scrollLeft = sl - (e.clientX - sx); });
+      window.addEventListener('pointerup', function () { if (!down) return; down = false; track.style.scrollSnapType = ''; track.style.scrollBehavior = ''; });
+      update();
+    });
+  </script>
+
+
+  <!-- ═══════════════════════════════════════
        IMPORTANT NOTES
   ═══════════════════════════════════════ -->
   <section style="background:#ffffff;padding:6rem 0;">
@@ -914,8 +1052,8 @@
           <div style="background:rgba(232,108,45,0.07);border:1px solid rgba(232,108,45,0.15);border-radius:3px;padding:2rem 1.75rem;display:flex;align-items:flex-start;gap:1rem;">
             <div style="width:6px;height:6px;border-radius:50%;background:#E86C2D;flex-shrink:0;margin-top:0.35rem;"></div>
             <div>
-              <div class="eyebrow" style="color:#E86C2D;margin-bottom:0.5rem;">Photos Coming Soon</div>
-              <p style="font-size:0.875rem;line-height:1.75;color:#595B5D;">Project photos and client testimonials will be added as completed work becomes available. In the meantime, call directly to discuss your project and get a feel for what to expect.</p>
+              <div class="eyebrow" style="color:#E86C2D;margin-bottom:0.5rem;">More Projects Coming</div>
+              <p style="font-size:0.875rem;line-height:1.75;color:#595B5D;">More project photos and client testimonials will be added as completed work becomes available. In the meantime, call directly to discuss your project and get a feel for what to expect.</p>
             </div>
           </div>
         </div>
